@@ -1,0 +1,40 @@
+[project]
+name = "wordle"
+version = "0.1.0"
+description = "Wordle game"
+authors = [
+    {name = "surya-railsfactory",email = "surya.d@sedintechnologies.com"}
+]
+requires-python = ">=3.12"
+dependencies = [
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.2.0,<10.0.0)",
+    "ruff (>=0.17.6,<0.18.0)"
+]
+
+[tool.poetry]
+package-mode = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+#Rule | Meaning	
+#E	pycodestyle - errorsPython style violations
+#F	Pyflake - Unused imports, undefined variables
+#I	isort - Incorrectly organised imports
+#UP	pyupgrade - Outdated Python syntax
+#B	flake8-bugbear - Common coding mistakes and potential bugs
