@@ -8,6 +8,7 @@ from game import (
     Game,
     GameOverError,
     InvalidGuessError,
+    LetterStatus,
     WordListError,
     load_words,
 )
@@ -52,7 +53,11 @@ def main() -> None:
     history = GameHistory(HISTORY_FILE)
 
     print("Welcome to Wordle! Guess the 5-letter word.")
-    print("✓ = correct spot, ~ = wrong spot, ✗ = not in word")
+    print(
+        f"{LetterStatus.CORRECT.colored_symbol} = correct spot, "
+        f"{LetterStatus.PRESENT.colored_symbol} = wrong spot, "
+        f"{LetterStatus.ABSENT.colored_symbol} = not in word"
+    )
 
     try:
         play(game)

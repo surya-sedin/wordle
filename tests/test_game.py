@@ -88,3 +88,23 @@ def test_make_guess_rejected_when_game_over() -> None:
     game.make_guess("spine")
     with pytest.raises(GameOverError):
         game.make_guess("crane")
+
+
+def test_colored_symbols() -> None:
+    assert CORRECT.colored_symbol == "\033[32m✓\033[0m"
+    assert PRESENT.colored_symbol == "\033[33m~\033[0m"
+    assert ABSENT.colored_symbol == "\033[31m✗\033[0m"
+
+
+def test_guess_result_str_uses_colored_symbols() -> None:
+    result = evaluate_guess("spine", "speed")
+    expected_symbols = "  ".join(
+        [
+            CORRECT.colored_symbol,
+            CORRECT.colored_symbol,
+            PRESENT.colored_symbol,
+            ABSENT.colored_symbol,
+            ABSENT.colored_symbol,
+        ]
+    )
+    assert str(result) == f"S  P  E  E  D\n{expected_symbols}"

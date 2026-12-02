@@ -38,6 +38,16 @@ class LetterStatus(Enum):
             LetterStatus.ABSENT: "✗",
         }[self]
 
+    @property
+    def colored_symbol(self) -> str:
+        """Return the ANSI-colored terminal symbol for this status."""
+        color = {
+            LetterStatus.CORRECT: "\033[32m",
+            LetterStatus.PRESENT: "\033[33m",
+            LetterStatus.ABSENT: "\033[31m",
+        }[self]
+        return f"{color}{self.symbol}\033[0m"
+
 
 def load_words(path: str | Path) -> list[str]:
     """Load words from a file, validating that each is exactly WORD_LENGTH letters.
@@ -79,7 +89,7 @@ class GuessResult:
 
     def __str__(self) -> str:
         letters = "  ".join(self.guess.upper())
-        symbols = "  ".join(status.symbol for status in self.statuses)
+        symbols = "  ".join(status.colored_symbol for status in self.statuses)
         return f"{letters}\n{symbols}"
 
     def __repr__(self) -> str:
